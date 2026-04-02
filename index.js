@@ -5,11 +5,15 @@ for(var i = 0; i<document.getElementsByClassName("drum").length;i++){
         var buttoninnerhtml = this.innerHTML;
         
        makesound(buttoninnerhtml);
+       buttonAnimation(buttoninnerhtml);
+
 });
 }
 
 document.addEventListener("keypress",function(event){
     makesound(event.key);
+    buttonAnimation(event.key);
+
 });
  
 function makesound (key){
@@ -45,4 +49,12 @@ function makesound (key){
             
             default: console.log(buttoninnerhtml);
         }
+}
+
+function buttonAnimation(currentkey){
+
+   var activeButton = document.querySelector("." + currentkey);
+   activeButton.classList.add("pressed");
+  setTimeout(function(){
+    activeButton.classList.remove("pressed")},100);
 }
